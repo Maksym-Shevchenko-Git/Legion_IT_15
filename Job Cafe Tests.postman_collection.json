@@ -1,0 +1,806 @@
+{
+	"info": {
+		"_postman_id": "139d364d-aad7-4848-ad5b-dd346dd89101",
+		"name": "Job Cafe Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9481766"
+	},
+	"item": [
+		{
+			"name": "PositiveTests",
+			"item": [
+				{
+					"name": "FindJobsByLocation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have location=Toronto\", function () {\r",
+									"        const allLocationsAndpositionsMatch = responseBody.content.every(function (item) {\r",
+									"            return item.location === \"Toronto\";\r",
+									"        });\r",
+									"        pm.expect(allLocationsAndpositionsMatch).to.be.true;\r",
+									"    });\r",
+									"}\r",
+									"else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?location=Toronto",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "Toronto"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByLocationAndPosition",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode === 200) {\r",
+									"\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have location=Toronto and position=QA\", function () {\r",
+									"        const allLocationsAndpositionsMatch = responseBody.content.every(function (item) {\r",
+									"            return item.location === \"Toronto\" && item.position === \"QA\";\r",
+									"        });\r",
+									"        pm.expect(allLocationsAndpositionsMatch).to.be.true;\r",
+									"    });\r",
+									"} else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?location=Toronto&position=QA",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "Toronto"
+								},
+								{
+									"key": "position",
+									"value": "QA"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByLocationAndPositionAndCompany",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have location=Toronto and position=QA and company=Apple\", function () {\r",
+									"        const allLocationsAndpositionsMatch = responseBody.content.every(item => item.location === \"Toronto\" && item.position === \"QA\" && item.company === \"Apple\");\r",
+									"        pm.expect(allLocationsAndpositionsMatch).to.be.true;\r",
+									"    });\r",
+									"} else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?location=Toronto&position=QA&company=Apple",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "Toronto"
+								},
+								{
+									"key": "position",
+									"value": "QA"
+								},
+								{
+									"key": "company",
+									"value": "Apple"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByLocationAndPositionAndCompanyAndDate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have location=Toronto and position=QA and company=Apple and date=2020-06-06T12:00:00\", function () {\r",
+									"        const allLocationsAndpositionsMatch = responseBody.content.every(item => item.location === \"Toronto\" && item.position === \"QA\" && item.company === \"Apple\" && item.date === \"2020-06-06T12:00:00\");\r",
+									"        pm.expect(allLocationsAndpositionsMatch).to.be.true;\r",
+									"    });\r",
+									"} else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?location=Toronto&position=QA&company=Apple&date=2020-06-06T12:00:00",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "Toronto"
+								},
+								{
+									"key": "position",
+									"value": "QA"
+								},
+								{
+									"key": "company",
+									"value": "Apple"
+								},
+								{
+									"key": "date",
+									"value": "2020-06-06T12:00:00"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByPosition",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have position=QA\", function () {\r",
+									"        const allPositionMatch = responseBody.content.every(item => item.position === \"QA\");\r",
+									"        pm.expect(allPositionMatch).to.be.true;\r",
+									"    });\r",
+									"}\r",
+									"else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?position=QA",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "position",
+									"value": "QA"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByCompany",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have company=Apple\", function () {\r",
+									"        const allCompanyMatch = responseBody.content.every(item => item.company === \"Apple\");\r",
+									"        pm.expect(allCompanyMatch).to.be.true;\r",
+									"    });\r",
+									"}\r",
+									"else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?company=Apple",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "Apple"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FindJobsByDate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All items have the date '2020-06-06T12:00:00'\", function () {\r",
+									"        const allDateMatch = responseBody.content.every(item => item.date === \"2020-06-06T12:00:00\");\r",
+									"        pm.expect(allDateMatch).to.be.true;\r",
+									"    });\r",
+									"}\r",
+									"else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs?date=2020-06-06T12:00:00",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2020-06-06T12:00:00"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CheckAllFields",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const answerCode = pm.response.code;\r",
+									"\r",
+									"if (answerCode == 204) {\r",
+									"    pm.test(\"Response body is empty\", function () {\r",
+									"        pm.expect(pm.response.text()).to.be.empty;\r",
+									"    });\r",
+									"\r",
+									"} else if (answerCode == 200) {\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.test(\"Response body is not empty\", function () {\r",
+									"        pm.expect(responseBody.content).to.be.an('array').and.to.not.be.empty;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have id parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.id && item.id !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have position parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.position && item.position !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have company parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.company && item.company !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have location parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.location && item.location !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have seniority parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.seniority && item.seniority !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have link parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.link && item.link !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have description parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.description && item.description !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have salary parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.salary && item.salary !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"All elements have date parameter filled in\", function () {\r",
+									"        const allMatches = responseBody.content.every(item => item.date && item.date !== \"\");\r",
+									"        pm.expect(allMatches).to.be.true;\r",
+									"    });\r",
+									"}\r",
+									"else {\r",
+									"    pm.test(\"Unexpected Status Code\", function () {\r",
+									"        throw new Error(`Unexpected status code: ${answerCode}`);\r",
+									"    });\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateNewPosition",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"CreateNewPosition\r",
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(201);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response has all required fields\", function () {\r",
+									"    pm.expect(response).to.have.all.keys(\"id\", \"position\", \"company\", \"location\", \"seniority\", \"link\", \"description\", \"time\", \"salary\", \"date\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Position is of type string\", function () {\r",
+									"    pm.expect(response.position).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Company is of type string\", function () {\r",
+									"    pm.expect(response.company).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Location is of type string\", function () {\r",
+									"    pm.expect(response.location).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Seniority is of type string\", function () {\r",
+									"    pm.expect(response.seniority).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Link is of type string\", function () {\r",
+									"    pm.expect(response.link).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Description is of type string\", function () {\r",
+									"    pm.expect(response.description).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Time is of type string\", function () {\r",
+									"    pm.expect(response.time).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Salary is of type string\", function () {\r",
+									"    pm.expect(response.salary).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Date is of type string\", function () {\r",
+									"    pm.expect(response.date).to.be.a('string');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"protocolVersion": "auto"
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"position\": \"Project Manager\",\r\n  \"company\": \"Infinity\",\r\n  \"location\": \"Tokio\",\r\n  \"seniority\": \"Senior\",\r\n  \"link\": \"https://nissan.com\",\r\n  \"description\": \"Project Manager at Nissan in Tokio Japan\",\r\n  \"time\": \"Full-time\",\r\n  \"salary\": 150000,\r\n  \"date\": \"08/30/2025\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs/create?key=adminadmin",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs",
+								"create"
+							],
+							"query": [
+								{
+									"key": "key",
+									"value": "adminadmin"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletePosition",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Response should contain 200, 204 or 202\", function () {\r",
+									"    pm.expect([200, 204, 202]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is empty\", function () {\r",
+									"    pm.expect(pm.response.text()).to.be.not.empty;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Job deleted successfully message\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Job deleted successfully\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"protocolVersion": "auto"
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs/654284c13f7d791f7b3e7b0c?key=adminadmin",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs",
+								"654284c13f7d791f7b3e7b0c"
+							],
+							"query": [
+								{
+									"key": "key",
+									"value": "adminadmin"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Negative Tests",
+			"item": [
+				{
+					"name": "CreateDuplicatePosition",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 409\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(409);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Error message is 'Conflict'\", function () {\r",
+									"    const responseJson = pm.response.json();\r",
+									"    pm.expect(responseJson).to.have.property(\"error\", \"Conflict\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response path is '/jobs/create'\", function () {\r",
+									"    const responseUrl = pm.request.url.toString();\r",
+									"    pm.expect(responseUrl).to.include(\"/jobs/create\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"protocolVersion": "auto"
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"position\": \"Project Manager\",\r\n  \"company\": \"Nissan\",\r\n  \"location\": \"Tokio\",\r\n  \"seniority\": \"Senior\",\r\n  \"link\": \"https://nissan.com\",\r\n  \"description\": \"Project Manager at Nissan in Tokio Japan\",\r\n  \"time\": \"Full-time\",\r\n  \"salary\": 150000,\r\n  \"date\": \"08/30/2025\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://api.jobka.net:8081/jobs/create?key=adminadmin",
+							"protocol": "http",
+							"host": [
+								"api",
+								"jobka",
+								"net"
+							],
+							"port": "8081",
+							"path": [
+								"jobs",
+								"create"
+							],
+							"query": [
+								{
+									"key": "key",
+									"value": "adminadmin"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
